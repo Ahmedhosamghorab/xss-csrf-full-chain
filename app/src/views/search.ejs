@@ -11,7 +11,7 @@
 
 <% if (query) { %>
   <div class="card">
-    <h2>Results for: <code><%= query %></code></h2>
+    <h2>Results for: <code><%- query %></code></h2>
 
     <h3>Matching Comments (<%= results.comments.length %>)</h3>
     <% if (results.comments.length === 0) { %>
@@ -19,8 +19,8 @@
     <% } else { %>
       <% results.comments.forEach((c) => { %>
         <div class="comment-item">
-          <div class="meta"><strong><%= c.author %></strong></div>
-          <div><%= c.text %></div>
+          <div class="meta"><strong><%- c.author %></strong></div>
+          <div><%- c.text %></div>
         </div>
       <% }) %>
     <% } %>
@@ -31,7 +31,7 @@
     <% } else { %>
       <% results.users.forEach((u) => { %>
         <div class="comment-item">
-          <strong><%= u.displayName %></strong> (<code><%= u.username %></code>) — <%= u.bio %>
+          <strong><%- u.displayName %></strong> (<code><%= u.username %></code>) — <%- u.bio %>
         </div>
       <% }) %>
     <% } %>

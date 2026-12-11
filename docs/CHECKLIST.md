@@ -25,7 +25,7 @@
 | `P1-S2` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 2: Install and configure dependencies | `chore/express-docker-setup` | ✅ Done |
 | `P2-S3` | **Phase 2: Build the Application** | `feat/core-application` | Step 3: Design application routes, data models & four features | `feat/data-model-and-sessions`, `feat/comments`, `feat/profile`, `feat/search`, `feat/change-email` | ✅ Done |
 | `P2-S4` | **Phase 2: Build the Application** | `feat/core-application` | Step 4: Implement & verify normal application behaviour | `feat/core-application` | ✅ Done |
-| `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ⏳ Pending |
+| `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ✅ Done |
 | `P3-S6.1` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.1: Reflected XSS assessment (5+ variants) | `test/xss-reflected` | ⏳ Pending |
 | `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ⏳ Pending |
 | `P3-S6.3` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.3: DOM-based XSS assessment (5+ variants) | `test/xss-dom` | ⏳ Pending |
@@ -145,11 +145,11 @@
 - `lab/attacker-site` & `test/csrf-and-chain` *(Step 7)*
 
 ### Step 5: Establish the vulnerable test build (`lab/vulnerable-build-setup`)
-- [ ] Isolate a clearly labeled vulnerable build (`vulnerable-build`) separate from the upcoming fixed version and disconnected from real services/accounts.
-- [ ] Seed synthetic test accounts, sample comments, and sample profile values.
-- [ ] Explicitly configure vulnerable session cookie attributes so the baseline CSRF test is not blocked by browser defaults *(Phase 1 Proposal note: browsers default to `SameSite=Lax`, and Chromium rejects non-`Secure` `SameSite=None`, so use Firefox or local HTTPS with `mkcert`)*.
-- [ ] Create the baseline **test-case register** (Test ID, vulnerability category, expected behaviour, observed result, pass/fail status, evidence reference).
-- [ ] Record exact browser and testing tool versions (Firefox, Chromium, Burp Suite / OWASP ZAP, Docker, Node.js).
+- [x] Isolate a clearly labeled vulnerable build (`lab/vulnerable-baseline` + `APP_BUILD=vulnerable` badge) separate from the upcoming fixed version and disconnected from real services/accounts.
+- [x] Seed synthetic test accounts, sample comments, and sample profile values.
+- [x] Explicitly configure vulnerable session cookie attributes (`httpOnly: false`, `sameSite: 'none'`, `secure: false`) so the baseline CSRF test is not blocked by browser defaults *(Phase 1 Proposal note: browsers default to `SameSite=Lax`, and Chromium rejects non-`Secure` `SameSite=None`, so use Firefox or local HTTPS with `mkcert`)*.
+- [x] Create the baseline **test-case register** (`tests/test-case-register.md`).
+- [x] Record installed runtime/tool versions in `tests/test-case-register.md` *(Node, npm, Express, Docker, Compose, Git recorded; record Firefox/Chromium/Burp/ZAP versions when running browser tests)*.
 
 ### Step 6: Perform the agreed XSS assessments
 - [ ] **6.1 Reflected XSS (`test/xss-reflected`):**

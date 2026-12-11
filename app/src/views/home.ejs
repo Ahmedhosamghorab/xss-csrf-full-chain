@@ -2,6 +2,7 @@
 
 <div class="card">
   <h1><%= title %></h1>
+  <div id="dom-welcome" class="notice" style="display:none;"></div>
   <p>CET231 -- P15: XSS &amp; CSRF Full Chain (Team ExploitX, A1-T57)</p>
   <p>Status: <strong>Running locally</strong> on port <code><%= port %></code>.</p>
   <ul>
@@ -13,4 +14,5 @@
   <p>Health check: <a href="/health"><code>GET /health</code></a></p>
 </div>
 
+<script src="/dom-banner.js"></script>
 <%- include('partials/footer') %>

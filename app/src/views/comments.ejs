@@ -16,8 +16,8 @@
   <h2>Recent Comments</h2>
   <% comments.forEach((c) => { %>
     <div class="comment-item">
-      <div class="meta"><strong><%= c.author %></strong> · <%= c.createdAt %></div>
-      <div><%= c.text %></div>
+      <div class="meta"><strong><%- c.author %></strong> · <%= c.createdAt %></div>
+      <div><%- c.text %></div>
     </div>
   <% }) %>
 </div>
