@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "dev": "nodemon --watch src -e js,ejs,css src/server.js",
     "infra:up": "docker compose -f ../docker-compose.yml up -d --build",
     "infra:down": "docker compose -f ../docker-compose.yml down",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -19,5 +19,8 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

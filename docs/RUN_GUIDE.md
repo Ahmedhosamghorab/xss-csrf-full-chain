@@ -101,10 +101,11 @@ npm run infra:down:v  # Stop and remove containers + volumes (root)
      ```powershell
      npm start
      ```
-   - Development auto-reload mode:
+   - Development auto-reload mode (`nodemon`):
      ```powershell
      npm run dev
      ```
+     *(You can also run `npm run dev` directly from the repository root.)*
 
 4. **Stop the server:** Press `Ctrl + C` in the terminal.
 
