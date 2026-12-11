@@ -6,6 +6,8 @@
     <div class="notice"><%= message %></div>
   <% } %>
   <p><strong>Username:</strong> <code><%= user.username %></code></p>
+  <p><strong>Display Name Preview:</strong> <%- user.displayName %></p>
+  <p><strong>Bio Preview:</strong> <%- user.bio %></p>
   <p><strong>Current Email:</strong> <code><%= user.email %></code></p>
 
   <form action="/profile" method="POST">
