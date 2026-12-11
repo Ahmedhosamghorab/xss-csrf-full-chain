@@ -1,0 +1,13 @@
+{
+  "name": "xss-csrf-full-chain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CET231 P15 XSS & CSRF Full Chain local lab (Team ExploitX)",
+  "scripts": {
+    "infra:up": "docker compose up -d --build",
+    "infra:down": "docker compose down",
+    "infra:down:v": "docker compose down -v",
+    "infra:logs": "docker compose logs -f",
+    "infra:ps": "docker compose ps"
+  }
+}

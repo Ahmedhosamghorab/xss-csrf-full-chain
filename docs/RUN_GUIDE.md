@@ -21,6 +21,20 @@ cd e:\SUT\CyberSecurity\xss-csrf-full-chain
 
 ## Option 1: Run with Docker Compose (Recommended)
 
+### Shorthand Commands (`npm run infra:*`)
+
+From the repository root (or `app/`):
+
+```powershell
+npm run infra:up      # Build and start containers in the background
+npm run infra:ps      # Check container status & health (root)
+npm run infra:logs    # Follow container logs (root)
+npm run infra:down    # Stop and remove containers
+npm run infra:down:v  # Stop and remove containers + volumes (root)
+```
+
+### Raw Docker Compose Commands
+
 1. **Build and start the container:**
 
    ```powershell

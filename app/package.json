@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "infra:up": "docker compose -f ../docker-compose.yml up -d --build",
+    "infra:down": "docker compose -f ../docker-compose.yml down",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
