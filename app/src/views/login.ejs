@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Login (Synthetic Test Accounts)</h1>
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+  <form action="/login" method="POST">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required />
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required />
+
+    <button type="submit">Sign In</button>
+  </form>
+  <p class="meta" style="margin-top:1rem;">
+    Synthetic test accounts: <code>alice / alice123</code>, <code>bob / bob123</code>, <code>admin / admin123</code>.
+  </p>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,6 +1,9 @@
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
+const session = require('express-session');
+const { attachUser } = require('./middleware/auth');
+const routes = require('./routes');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -13,6 +16,16 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || 'exploitx-local-lab-secret',
+    resave: false,
+    saveUninitialized: false
+  })
+);
+
+app.use(attachUser);
+
 app.get('/health', (_req, res) => {
   res.status(200).json({
     status: 'ok',
@@ -22,12 +35,7 @@ app.get('/health', (_req, res) => {
   });
 });
 
-app.get('/', (_req, res) => {
-  res.render('home', {
-    title: 'ExploitX Lab App',
-    port: PORT
-  });
-});
+app.use('/', routes);
 
 app.listen(PORT, HOST, () => {
   console.log(`ExploitX lab app listening on http://${HOST}:${PORT}`);

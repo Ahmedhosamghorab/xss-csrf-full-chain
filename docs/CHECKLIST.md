@@ -23,8 +23,8 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `P1-S1` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 1: Create the project workspace | `chore/workspace-scaffold` | ✅ Done |
 | `P1-S2` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 2: Install and configure dependencies | `chore/express-docker-setup` | ✅ Done |
-| `P2-S3` | **Phase 2: Build the Application** | `feat/core-application` | Step 3: Design application routes, data models & four features | `feat/data-model-and-sessions`, `feat/comments`, `feat/profile`, `feat/search`, `feat/change-email` | ⏳ Pending |
-| `P2-S4` | **Phase 2: Build the Application** | `feat/core-application` | Step 4: Implement & verify normal application behaviour | `feat/core-application` | ⏳ Pending |
+| `P2-S3` | **Phase 2: Build the Application** | `feat/core-application` | Step 3: Design application routes, data models & four features | `feat/data-model-and-sessions`, `feat/comments`, `feat/profile`, `feat/search`, `feat/change-email` | ✅ Done |
+| `P2-S4` | **Phase 2: Build the Application** | `feat/core-application` | Step 4: Implement & verify normal application behaviour | `feat/core-application` | ✅ Done |
 | `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ⏳ Pending |
 | `P3-S6.1` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.1: Reflected XSS assessment (5+ variants) | `test/xss-reflected` | ⏳ Pending |
 | `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ⏳ Pending |
@@ -114,23 +114,23 @@
 - `feat/change-email` *(Change Email feature)*
 
 ### Step 3: Design the application routes and data
-- [ ] Define the minimum data models (using synthetic data only) for:
-  - [ ] Test users *(Phase 1 Proposal: e.g., `alice`, `bob`, `admin`; no real user data)*
-  - [ ] Comments
-  - [ ] Profile information
-  - [ ] Email-change requests or updates
-- [ ] Implement the four core features (`feat/comments`, `feat/profile`, `feat/search`, `feat/change-email`):
-  - [ ] **Comments:** Display and submit comments.
-  - [ ] **Profile:** Display and update synthetic user profile information.
-  - [ ] **Search:** Accept a search term and display the result.
-  - [ ] **Change Email:** Allow an authenticated test user to submit an email change.
+- [x] Define the minimum data models (using synthetic data only) for:
+  - [x] Test users *(Phase 1 Proposal: e.g., `alice`, `bob`, `admin`; no real user data)*
+  - [x] Comments
+  - [x] Profile information
+  - [x] Email-change requests or updates
+- [x] Implement the four core features (`feat/comments`, `feat/profile`, `feat/search`, `feat/change-email`):
+  - [x] **Comments:** Display and submit comments.
+  - [x] **Profile:** Display and update synthetic user profile information.
+  - [x] **Search:** Accept a search term and display the result.
+  - [x] **Change Email:** Allow an authenticated test user to submit an email change.
 
 ### Step 4: Implement normal application behaviour
-- [ ] Verify all pages load without errors.
-- [ ] Verify all forms accept valid input and display stored/submitted data as expected.
-- [ ] Verify test-user login and session handling work.
-- [ ] Verify the change-email endpoint/workflow enforces an authenticated test session.
-- [ ] **Checkpoint:** Confirm all four features work normally **before** applying security controls.
+- [x] Verify all pages load without errors.
+- [x] Verify all forms accept valid input and display stored/submitted data as expected.
+- [x] Verify test-user login and session handling work.
+- [x] Verify the change-email endpoint/workflow enforces an authenticated test session.
+- [x] **Checkpoint:** Confirm all four features work normally **before** applying security controls.
 
 ---
 
