@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; color: #1f2937; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 1.5rem; background: #f9fafb; }
+    code { background: #e5e7eb; padding: 0.15rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><%= title %></h1>
+    <p>CET231 -- P15: XSS &amp; CSRF Full Chain (Team ExploitX, A1-T57)</p>
+    <p>Status: <strong>Running locally</strong> on port <code><%= port %></code>.</p>
+    <p>Health check: <a href="/health"><code>GET /health</code></a></p>
+  </div>
+</body>
+</html>

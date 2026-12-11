@@ -1,0 +1,20 @@
+{
+  "name": "xss-csrf-full-chain-app",
+  "version": "1.0.0",
+  "description": "CET231 P15 XSS & CSRF Full Chain local lab application (Team ExploitX)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

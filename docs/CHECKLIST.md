@@ -22,7 +22,7 @@
 | ID | Phase | Phase Branch | Step | Specific Branch | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `P1-S1` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 1: Create the project workspace | `chore/workspace-scaffold` | ✅ Done |
-| `P1-S2` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 2: Install and configure dependencies | `chore/express-docker-setup` | ⏳ Pending |
+| `P1-S2` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 2: Install and configure dependencies | `chore/express-docker-setup` | ✅ Done |
 | `P2-S3` | **Phase 2: Build the Application** | `feat/core-application` | Step 3: Design application routes, data models & four features | `feat/data-model-and-sessions`, `feat/comments`, `feat/profile`, `feat/search`, `feat/change-email` | ⏳ Pending |
 | `P2-S4` | **Phase 2: Build the Application** | `feat/core-application` | Step 4: Implement & verify normal application behaviour | `feat/core-application` | ⏳ Pending |
 | `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ⏳ Pending |
@@ -93,13 +93,13 @@
   - [x] `README.md` *(and `.gitignore`; `docker-compose.yml` added in `P1-S2`)*
 
 ### Step 2: Install and configure dependencies (`chore/express-docker-setup`)
-- [ ] Initialize `app/package.json`.
-- [ ] Install Express and only the view/template or frontend dependencies required for the four agreed features.
-- [ ] Configure environment variables and the application port.
-- [ ] Implement a basic health-check route (e.g., `/health`).
-- [ ] Create `Dockerfile` and `docker-compose.yml`.
-- [ ] Restrict application and test services to the approved local lab only (`127.0.0.1` / localhost, per Phase 1 Proposal).
-- [ ] **Checkpoint:** Verify the Docker/Node.js application starts cleanly and its home page is reachable locally.
+- [x] Initialize `app/package.json`.
+- [x] Install Express and only the view/template or frontend dependencies required for the four agreed features (`express`, `ejs`, `dotenv`).
+- [x] Configure environment variables and the application port (`.env.example`, `PORT=3000`).
+- [x] Implement a basic health-check route (`GET /health`).
+- [x] Create `app/Dockerfile`, `app/.dockerignore`, and `docker-compose.yml`.
+- [x] Restrict application and test services to the approved local lab only (`127.0.0.1:3000:3000`).
+- [x] **Checkpoint:** Verify the Docker/Node.js application starts cleanly and its home page is reachable locally.
 
 ---
 
