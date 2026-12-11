@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Search</h1>
+  <form action="/search" method="GET">
+    <label for="q">Search term</label>
+    <input id="q" name="q" type="text" value="<%= query %>" placeholder="Search comments or users..." />
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<% if (query) { %>
+  <div class="card">
+    <h2>Results for: <code><%= query %></code></h2>
+
+    <h3>Matching Comments (<%= results.comments.length %>)</h3>
+    <% if (results.comments.length === 0) { %>
+      <p class="meta">No matching comments.</p>
+    <% } else { %>
+      <% results.comments.forEach((c) => { %>
+        <div class="comment-item">
+          <div class="meta"><strong><%= c.author %></strong></div>
+          <div><%= c.text %></div>
+        </div>
+      <% }) %>
+    <% } %>
+
+    <h3>Matching Users (<%= results.users.length %>)</h3>
+    <% if (results.users.length === 0) { %>
+      <p class="meta">No matching users.</p>
+    <% } else { %>
+      <% results.users.forEach((u) => { %>
+        <div class="comment-item">
+          <strong><%= u.displayName %></strong> (<code><%= u.username %></code>) — <%= u.bio %>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

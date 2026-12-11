@@ -1,0 +1,117 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav .spacer {
+  flex: 1;
+}
+
+.card {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  margin-top: 0.85rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.link-btn {
+  margin-top: 0;
+  padding: 0.25rem 0.6rem;
+  background: #334155;
+  font-size: 0.9rem;
+}
+
+.notice {
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 1rem;
+}
+
+.error {
+  padding: 0.65rem 0.9rem;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  margin-bottom: 1rem;
+}
+
+code {
+  background: #e5e7eb;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+}
+
+.comment-item {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.6rem 0;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #64748b;
+}

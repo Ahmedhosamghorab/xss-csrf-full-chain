@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Comments</h1>
+  <% if (message) { %>
+    <div class="notice"><%= message %></div>
+  <% } %>
+  <form action="/comments" method="POST">
+    <label for="text">Post a comment (as <code><%= currentUser ? currentUser.username : 'guest' %></code>)</label>
+    <textarea id="text" name="text" rows="3" required></textarea>
+    <button type="submit">Submit Comment</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Recent Comments</h2>
+  <% comments.forEach((c) => { %>
+    <div class="comment-item">
+      <div class="meta"><strong><%= c.author %></strong> · <%= c.createdAt %></div>
+      <div><%= c.text %></div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>
