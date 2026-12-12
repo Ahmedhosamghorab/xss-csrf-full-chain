@@ -1,0 +1,5 @@
+TEST ID: XSS-DOM-01
+TEST_URL: http://127.0.0.1:3099/?msg=%3Cimg%20src%3Dx%20onerror%3Dalert('XSS-DOM-01')%3E
+SINK_FILE: /dom-banner.js
+INNER_HTML_SINK_PRESENT: true
+PAYLOAD: <img src=x onerror=alert('XSS-DOM-01')>

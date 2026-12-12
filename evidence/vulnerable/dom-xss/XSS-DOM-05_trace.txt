@@ -1,0 +1,5 @@
+TEST ID: XSS-DOM-05
+TEST_URL: http://127.0.0.1:3099/?msg=%3Ciframe%20src%3D%22javascript%3Aalert('XSS-DOM-05')%22%3E%3C%2Fiframe%3E
+SINK_FILE: /dom-banner.js
+INNER_HTML_SINK_PRESENT: true
+PAYLOAD: <iframe src="javascript:alert('XSS-DOM-05')"></iframe>

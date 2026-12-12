@@ -26,10 +26,10 @@
 | `P2-S3` | **Phase 2: Build the Application** | `feat/core-application` | Step 3: Design application routes, data models & four features | `feat/data-model-and-sessions`, `feat/comments`, `feat/profile`, `feat/search`, `feat/change-email` | ✅ Done |
 | `P2-S4` | **Phase 2: Build the Application** | `feat/core-application` | Step 4: Implement & verify normal application behaviour | `feat/core-application` | ✅ Done |
 | `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ✅ Done |
-| `P3-S6.1` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.1: Reflected XSS assessment (5+ variants) | `test/xss-reflected` | ⏳ Pending |
-| `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ⏳ Pending |
-| `P3-S6.3` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.3: DOM-based XSS assessment (5+ variants) | `test/xss-dom` | ⏳ Pending |
-| `P3-S7` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 7: CSRF assessment & stored-XSS-to-CSRF chain | `lab/attacker-site`, `test/csrf-and-chain` | ⏳ Pending |
+| `P3-S6.1` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.1: Reflected XSS assessment (5+ variants) | `test/xss-reflected` | ✅ Done |
+| `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ✅ Done |
+| `P3-S6.3` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.3: DOM-based XSS assessment (5+ variants) | `test/xss-dom` | ✅ Done |
+| `P3-S7` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 7: CSRF assessment & stored-XSS-to-CSRF chain | `lab/attacker-site`, `test/csrf-and-chain` | ✅ Done |
 | `P4-S8` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 8: Apply output encoding | `fix/output-encoding` | ⏳ Pending |
 | `P4-S9` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 9: Add input validation | `fix/input-validation` | ⏳ Pending |
 | `P4-S10` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 10: Configure CSP (Report-Only & Enforced) | `security/csp-report-only` → `security/csp-enforced` | ⏳ Pending |

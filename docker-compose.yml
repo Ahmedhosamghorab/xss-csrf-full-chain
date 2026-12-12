@@ -17,6 +17,16 @@ services:
     networks:
       - lab-net
 
+  attacker-site:
+    image: nginx:alpine
+    container_name: exploitx-attacker-site
+    ports:
+      - "127.0.0.1:4000:80"
+    volumes:
+      - ./attacker-site/public:/usr/share/nginx/html:ro
+    networks:
+      - lab-net
+
 networks:
   lab-net:
     driver: bridge

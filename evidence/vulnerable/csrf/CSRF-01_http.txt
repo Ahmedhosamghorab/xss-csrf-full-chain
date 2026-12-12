@@ -1,0 +1,6 @@
+TEST ID: CSRF-01
+REQUEST: POST http://127.0.0.1:3099/change-email
+ORIGIN: http://attacker.test:4000
+SET-COOKIE_OBSERVED: connect.sid=s%3AJdg65FBswYcQB-8Htrdc3VpPjKTHDkQ9.Nk9L02vKUTngSRgtmw%2FPMQKS2qqrXopHvGJyElN7BDM; Path=/; SameSite=None
+STATUS: 200
+EMAIL_CHANGED: true

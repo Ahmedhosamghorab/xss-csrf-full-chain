@@ -1,0 +1,5 @@
+TEST ID: XSS-DOM-02
+TEST_URL: http://127.0.0.1:3099/?msg=%3Csvg%20onload%3Dalert('XSS-DOM-02')%3E
+SINK_FILE: /dom-banner.js
+INNER_HTML_SINK_PRESENT: true
+PAYLOAD: <svg onload=alert('XSS-DOM-02')>
