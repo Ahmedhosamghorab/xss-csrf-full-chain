@@ -6,9 +6,12 @@
     <div class="notice"><%= message %></div>
   <% } %>
   <p><strong>Username:</strong> <code><%= user.username %></code></p>
+  <p><strong>Display Name Preview:</strong> <%= user.displayName %></p>
+  <p><strong>Bio Preview:</strong> <%= user.bio %></p>
   <p><strong>Current Email:</strong> <code><%= user.email %></code></p>
 
   <form action="/profile" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
     <label for="displayName">Display Name</label>
     <input id="displayName" name="displayName" type="text" value="<%= user.displayName %>" required />
 

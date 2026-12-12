@@ -1,0 +1,51 @@
+TEST ID: XSS-STR-01
+REQUEST: POST http://127.0.0.1:3099/comments
+PAYLOAD: <script>alert('XSS-STR-01')</script>
+REVISIT: GET http://127.0.0.1:3099/comments -> 200
+RAW_STORED: true
+
+--- RESPONSE SNIPPET ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comments - ExploitX Lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/comments">Comments</a>
+    <a href="/search">Search</a>
+    <a href="/profile">Profile</a>
+    <a href="/change-email">Change Email</a>
+    <span style="background:#dc2626;color:#fff;padding:0.15rem 0.5rem;border-radius:4px;font-size:0.78rem;font-weight:700;text-transform:uppercase;">vulnerable BUILD</span>
+    <span class="spacer"></span>
+    
+      <a href="/login">Login</a>
+    
+  </nav>
+
+
+<div class="card">
+  <h1>Comments</h1>
+  
+  <form action="/comments" method="POST">
+    <label for="text">Post a comment (as <code>guest</code>)</label>
+    <textarea id="text" name="text" rows="3" required></textarea>
+    <button type="submit">Submit Comment</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Recent Comments</h2>
+  
+    <div class="comment-item">
+      <div class="meta"><strong>alice</strong> · 2026-12-01T10:00:00Z</div>
+      <div>Welcome to the ExploitX local lab application.</div>
+    </div>
+  
+    <div class="comment-item">
+      <div class="meta"><strong>bob</strong> · 2026-12-01T10:05:00Z</div>
+      <div>Testing comments and search func

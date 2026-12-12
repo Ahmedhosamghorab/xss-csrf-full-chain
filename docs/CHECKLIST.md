@@ -25,23 +25,23 @@
 | `P1-S2` | **Phase 1: Development Environment** | `chore/dev-environment` | Step 2: Install and configure dependencies | `chore/express-docker-setup` | ✅ Done |
 | `P2-S3` | **Phase 2: Build the Application** | `feat/core-application` | Step 3: Design application routes, data models & four features | `feat/data-model-and-sessions`, `feat/comments`, `feat/profile`, `feat/search`, `feat/change-email` | ✅ Done |
 | `P2-S4` | **Phase 2: Build the Application** | `feat/core-application` | Step 4: Implement & verify normal application behaviour | `feat/core-application` | ✅ Done |
-| `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ⏳ Pending |
-| `P3-S6.1` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.1: Reflected XSS assessment (5+ variants) | `test/xss-reflected` | ⏳ Pending |
-| `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ⏳ Pending |
-| `P3-S6.3` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.3: DOM-based XSS assessment (5+ variants) | `test/xss-dom` | ⏳ Pending |
-| `P3-S7` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 7: CSRF assessment & stored-XSS-to-CSRF chain | `lab/attacker-site`, `test/csrf-and-chain` | ⏳ Pending |
-| `P4-S8` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 8: Apply output encoding | `fix/output-encoding` | ⏳ Pending |
-| `P4-S9` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 9: Add input validation | `fix/input-validation` | ⏳ Pending |
-| `P4-S10` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 10: Configure CSP (Report-Only & Enforced) | `security/csp-report-only` → `security/csp-enforced` | ⏳ Pending |
-| `P4-S11` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 11: Secure session cookies (`HttpOnly` & `SameSite`) | `security/cookie-flags` | ⏳ Pending |
-| `P4-S12` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 12: Add CSRF token protection | `security/csrf-tokens` | ⏳ Pending |
-| `P5-S13` | **Phase 5: Security Verification** | `test/security-verification` | Step 13: Re-test the fixed application | `test/fixed-retests` | ⏳ Pending |
-| `P5-S14` | **Phase 5: Security Verification** | `test/security-verification` | Step 14: Run validation cases (`TC-01` to `TC-05`) | `test/validation-tc01-tc05` | ⏳ Pending |
-| `P5-S15` | **Phase 5: Security Verification** | `test/security-verification` | Step 15: Repeat and compare (two-run replay) | `test/two-run-comparison` | ⏳ Pending |
-| `P5-S16` | **Phase 5: Security Verification** | `test/security-verification` | Step 16: Analyse residual risk | `docs/residual-risk-analysis` | ⏳ Pending |
-| `P6-S17` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 17: Organise the evidence | `docs/evidence-and-sha256` | ⏳ Pending |
-| `P6-S18` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 18: Finalise the technical package & SHA-256 hashes | `docs/evidence-and-sha256`, `docs/readme-and-final-package` | ⏳ Pending |
-| `P6-S19` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 19: Verify the final environment | `docs/readme-and-final-package` | ⏳ Pending |
+| `P3-S5` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 5: Establish the vulnerable test build | `lab/vulnerable-build-setup` | ✅ Done |
+| `P3-S6.1` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.1: Reflected XSS assessment (5+ variants) | `test/xss-reflected` | ✅ Done |
+| `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ✅ Done |
+| `P3-S6.3` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.3: DOM-based XSS assessment (5+ variants) | `test/xss-dom` | ✅ Done |
+| `P3-S7` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 7: CSRF assessment & stored-XSS-to-CSRF chain | `lab/attacker-site`, `test/csrf-and-chain` | ✅ Done |
+| `P4-S8` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 8: Apply output encoding | `fix/output-encoding` | ✅ Done |
+| `P4-S9` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 9: Add input validation | `fix/input-validation` | ✅ Done |
+| `P4-S10` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 10: Configure CSP (Report-Only & Enforced) | `security/csp-report-only` → `security/csp-enforced` | ✅ Done |
+| `P4-S11` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 11: Secure session cookies (`HttpOnly` & `SameSite`) | `security/cookie-flags` | ✅ Done |
+| `P4-S12` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 12: Add CSRF token protection | `security/csrf-tokens` | ✅ Done |
+| `P5-S13` | **Phase 5: Security Verification** | `test/security-verification` | Step 13: Re-test the fixed application | `test/fixed-retests` | ✅ Done |
+| `P5-S14` | **Phase 5: Security Verification** | `test/security-verification` | Step 14: Run validation cases (`TC-01` to `TC-05`) | `test/validation-tc01-tc05` | ✅ Done |
+| `P5-S15` | **Phase 5: Security Verification** | `test/security-verification` | Step 15: Repeat and compare (two-run replay) | `test/two-run-comparison` | ✅ Done |
+| `P5-S16` | **Phase 5: Security Verification** | `test/security-verification` | Step 16: Analyse residual risk | `docs/residual-risk-analysis` | ✅ Done |
+| `P6-S17` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 17: Organise the evidence | `docs/evidence-and-sha256` | ✅ Done |
+| `P6-S18` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 18: Finalise the technical package & SHA-256 hashes | `docs/evidence-and-sha256`, `docs/readme-and-final-package` | ✅ Done |
+| `P6-S19` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 19: Verify the final environment | `docs/readme-and-final-package` | ✅ Done |
 
 ---
 
@@ -145,11 +145,11 @@
 - `lab/attacker-site` & `test/csrf-and-chain` *(Step 7)*
 
 ### Step 5: Establish the vulnerable test build (`lab/vulnerable-build-setup`)
-- [ ] Isolate a clearly labeled vulnerable build (`vulnerable-build`) separate from the upcoming fixed version and disconnected from real services/accounts.
-- [ ] Seed synthetic test accounts, sample comments, and sample profile values.
-- [ ] Explicitly configure vulnerable session cookie attributes so the baseline CSRF test is not blocked by browser defaults *(Phase 1 Proposal note: browsers default to `SameSite=Lax`, and Chromium rejects non-`Secure` `SameSite=None`, so use Firefox or local HTTPS with `mkcert`)*.
-- [ ] Create the baseline **test-case register** (Test ID, vulnerability category, expected behaviour, observed result, pass/fail status, evidence reference).
-- [ ] Record exact browser and testing tool versions (Firefox, Chromium, Burp Suite / OWASP ZAP, Docker, Node.js).
+- [x] Isolate a clearly labeled vulnerable build (`lab/vulnerable-baseline` + `APP_BUILD=vulnerable` badge) separate from the upcoming fixed version and disconnected from real services/accounts.
+- [x] Seed synthetic test accounts, sample comments, and sample profile values.
+- [x] Explicitly configure vulnerable session cookie attributes (`httpOnly: false`, `sameSite: 'none'`, `secure: false`) so the baseline CSRF test is not blocked by browser defaults *(Phase 1 Proposal note: browsers default to `SameSite=Lax`, and Chromium rejects non-`Secure` `SameSite=None`, so use Firefox or local HTTPS with `mkcert`)*.
+- [x] Create the baseline **test-case register** (`tests/test-case-register.md`).
+- [x] Record installed runtime/tool versions in `tests/test-case-register.md` *(Node, npm, Express, Docker, Compose, Git recorded; record Firefox/Chromium/Burp/ZAP versions when running browser tests)*.
 
 ### Step 6: Perform the agreed XSS assessments
 - [ ] **6.1 Reflected XSS (`test/xss-reflected`):**

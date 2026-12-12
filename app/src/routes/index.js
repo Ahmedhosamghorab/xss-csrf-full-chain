@@ -1,5 +1,12 @@
 const express = require('express');
 const { requireAuth } = require('../middleware/auth');
+const { verifyCsrfToken } = require('../middleware/csrf');
+const {
+  validateComment,
+  validateProfile,
+  validateSearch,
+  validateEmailChange
+} = require('../middleware/validation');
 const authController = require('../controllers/authController');
 const commentsController = require('../controllers/commentsController');
 const profileController = require('../controllers/profileController');
@@ -20,14 +27,14 @@ router.post('/login', authController.login);
 router.post('/logout', authController.logout);
 
 router.get('/comments', commentsController.listComments);
-router.post('/comments', commentsController.createComment);
+router.post('/comments', verifyCsrfToken, validateComment, commentsController.createComment);
 
 router.get('/profile', requireAuth, profileController.showProfile);
-router.post('/profile', requireAuth, profileController.saveProfile);
+router.post('/profile', requireAuth, verifyCsrfToken, validateProfile, profileController.saveProfile);
 
-router.get('/search', searchController.search);
+router.get('/search', validateSearch, searchController.search);
 
 router.get('/change-email', requireAuth, emailController.showChangeEmail);
-router.post('/change-email', requireAuth, emailController.submitChangeEmail);
+router.post('/change-email', requireAuth, verifyCsrfToken, validateEmailChange, emailController.submitChangeEmail);
 
 module.exports = router;

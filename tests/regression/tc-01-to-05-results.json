@@ -1,0 +1,27 @@
+[
+  {
+    "id": "TC-01",
+    "pass": true,
+    "note": "Normal flows & CSRF-protected email change succeed"
+  },
+  {
+    "id": "TC-02",
+    "pass": true,
+    "note": "Script input HTML-encoded"
+  },
+  {
+    "id": "TC-03",
+    "pass": true,
+    "note": "Synthetic test accounts only (alice, bob, admin)"
+  },
+  {
+    "id": "TC-04",
+    "pass": true,
+    "note": "CSP Report-Only violation log recorded"
+  },
+  {
+    "id": "TC-05",
+    "pass": true,
+    "note": "Run 1 and Run 2 identical (100% blocked)"
+  }
+]

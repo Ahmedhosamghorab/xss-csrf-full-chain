@@ -8,11 +8,23 @@ services:
       - PORT=3000
       - HOST=0.0.0.0
       - NODE_ENV=development
+      - APP_BUILD=fixed
+      - CSP_MODE=enforced
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 15s
       timeout: 5s
       retries: 3
+    networks:
+      - lab-net
+
+  attacker-site:
+    image: nginx:alpine
+    container_name: exploitx-attacker-site
+    ports:
+      - "127.0.0.1:4000:80"
+    volumes:
+      - ./attacker-site/public:/usr/share/nginx/html:ro
     networks:
       - lab-net
 

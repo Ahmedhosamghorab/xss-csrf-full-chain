@@ -6,8 +6,9 @@
     <div class="notice"><%= message %></div>
   <% } %>
   <form action="/comments" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
     <label for="text">Post a comment (as <code><%= currentUser ? currentUser.username : 'guest' %></code>)</label>
-    <textarea id="text" name="text" rows="3" required></textarea>
+    <textarea id="text" name="text" rows="3" maxlength="500" required></textarea>
     <button type="submit">Submit Comment</button>
   </form>
 </div>
