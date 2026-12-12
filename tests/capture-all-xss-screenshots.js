@@ -29,8 +29,18 @@ async function main() {
     fs.mkdirSync(path.join(ROOT, 'evidence', TARGET_BUILD, dir), { recursive: true });
   }
 
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
-  const page = await browser.newPage({ viewport: { width: 1024, height: 720 } });
+  const headless = process.env.HEADLESS !== 'false';
+  const slowMo = Number(process.env.SLOW_MO || (headless ? 0 : 600));
+  const browser = await chromium.launch({
+    channel: 'msedge',
+    headless,
+    slowMo,
+    args: headless ? [] : ['--start-maximized']
+  });
+  const context = await browser.newContext({
+    viewport: headless ? { width: 1024, height: 720 } : null
+  });
+  const page = await context.newPage();
 
   let lastDialog = null;
   page.on('dialog', async (dialog) => {
