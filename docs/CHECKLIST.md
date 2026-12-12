@@ -35,13 +35,13 @@
 | `P4-S10` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 10: Configure CSP (Report-Only & Enforced) | `security/csp-report-only` → `security/csp-enforced` | ✅ Done |
 | `P4-S11` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 11: Secure session cookies (`HttpOnly` & `SameSite`) | `security/cookie-flags` | ✅ Done |
 | `P4-S12` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 12: Add CSRF token protection | `security/csrf-tokens` | ✅ Done |
-| `P5-S13` | **Phase 5: Security Verification** | `test/security-verification` | Step 13: Re-test the fixed application | `test/fixed-retests` | ⏳ Pending |
-| `P5-S14` | **Phase 5: Security Verification** | `test/security-verification` | Step 14: Run validation cases (`TC-01` to `TC-05`) | `test/validation-tc01-tc05` | ⏳ Pending |
-| `P5-S15` | **Phase 5: Security Verification** | `test/security-verification` | Step 15: Repeat and compare (two-run replay) | `test/two-run-comparison` | ⏳ Pending |
-| `P5-S16` | **Phase 5: Security Verification** | `test/security-verification` | Step 16: Analyse residual risk | `docs/residual-risk-analysis` | ⏳ Pending |
-| `P6-S17` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 17: Organise the evidence | `docs/evidence-and-sha256` | ⏳ Pending |
-| `P6-S18` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 18: Finalise the technical package & SHA-256 hashes | `docs/evidence-and-sha256`, `docs/readme-and-final-package` | ⏳ Pending |
-| `P6-S19` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 19: Verify the final environment | `docs/readme-and-final-package` | ⏳ Pending |
+| `P5-S13` | **Phase 5: Security Verification** | `test/security-verification` | Step 13: Re-test the fixed application | `test/fixed-retests` | ✅ Done |
+| `P5-S14` | **Phase 5: Security Verification** | `test/security-verification` | Step 14: Run validation cases (`TC-01` to `TC-05`) | `test/validation-tc01-tc05` | ✅ Done |
+| `P5-S15` | **Phase 5: Security Verification** | `test/security-verification` | Step 15: Repeat and compare (two-run replay) | `test/two-run-comparison` | ✅ Done |
+| `P5-S16` | **Phase 5: Security Verification** | `test/security-verification` | Step 16: Analyse residual risk | `docs/residual-risk-analysis` | ✅ Done |
+| `P6-S17` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 17: Organise the evidence | `docs/evidence-and-sha256` | ✅ Done |
+| `P6-S18` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 18: Finalise the technical package & SHA-256 hashes | `docs/evidence-and-sha256`, `docs/readme-and-final-package` | ✅ Done |
+| `P6-S19` | **Phase 6: Evidence and Technical Delivery** | `docs/evidence-and-delivery` | Step 19: Verify the final environment | `docs/readme-and-final-package` | ✅ Done |
 
 ---
 
