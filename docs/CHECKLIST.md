@@ -30,11 +30,11 @@
 | `P3-S6.2` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.2: Stored XSS assessment (5+ variants) | `test/xss-stored` | ✅ Done |
 | `P3-S6.3` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 6.3: DOM-based XSS assessment (5+ variants) | `test/xss-dom` | ✅ Done |
 | `P3-S7` | **Phase 3: Vulnerable Build and Baseline Testing** | `lab/vulnerable-baseline` | Step 7: CSRF assessment & stored-XSS-to-CSRF chain | `lab/attacker-site`, `test/csrf-and-chain` | ✅ Done |
-| `P4-S8` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 8: Apply output encoding | `fix/output-encoding` | ⏳ Pending |
-| `P4-S9` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 9: Add input validation | `fix/input-validation` | ⏳ Pending |
-| `P4-S10` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 10: Configure CSP (Report-Only & Enforced) | `security/csp-report-only` → `security/csp-enforced` | ⏳ Pending |
-| `P4-S11` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 11: Secure session cookies (`HttpOnly` & `SameSite`) | `security/cookie-flags` | ⏳ Pending |
-| `P4-S12` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 12: Add CSRF token protection | `security/csrf-tokens` | ⏳ Pending |
+| `P4-S8` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 8: Apply output encoding | `fix/output-encoding` | ✅ Done |
+| `P4-S9` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 9: Add input validation | `fix/input-validation` | ✅ Done |
+| `P4-S10` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 10: Configure CSP (Report-Only & Enforced) | `security/csp-report-only` → `security/csp-enforced` | ✅ Done |
+| `P4-S11` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 11: Secure session cookies (`HttpOnly` & `SameSite`) | `security/cookie-flags` | ✅ Done |
+| `P4-S12` | **Phase 4: Implement the Security Controls** | `fix/security-controls` | Step 12: Add CSRF token protection | `security/csrf-tokens` | ✅ Done |
 | `P5-S13` | **Phase 5: Security Verification** | `test/security-verification` | Step 13: Re-test the fixed application | `test/fixed-retests` | ⏳ Pending |
 | `P5-S14` | **Phase 5: Security Verification** | `test/security-verification` | Step 14: Run validation cases (`TC-01` to `TC-05`) | `test/validation-tc01-tc05` | ⏳ Pending |
 | `P5-S15` | **Phase 5: Security Verification** | `test/security-verification` | Step 15: Repeat and compare (two-run replay) | `test/two-run-comparison` | ⏳ Pending |
