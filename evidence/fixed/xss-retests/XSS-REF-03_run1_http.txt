@@ -1,6 +1,0 @@
-TEST ID: XSS-REF-03
-RUN: 1
-REQUEST: GET http://127.0.0.1:3099/search?q=%3Csvg%20onload%3Dalert('XSS-REF-03')%3E
-STATUS: 200
-CSP: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /csp-report
-RAW_PAYLOAD_ABSENT: true

@@ -1,5 +1,0 @@
-TC-01: PASS - Normal flows & CSRF-protected email change succeed
-TC-02: PASS - Script input HTML-encoded
-TC-03: PASS - Synthetic test accounts only (alice, bob, admin)
-TC-04: PASS - CSP Report-Only violation log recorded
-TC-05: PASS - Run 1 and Run 2 identical (100% blocked)

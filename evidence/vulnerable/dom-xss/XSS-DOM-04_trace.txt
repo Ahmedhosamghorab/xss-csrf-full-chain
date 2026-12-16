@@ -1,5 +1,0 @@
-TEST ID: XSS-DOM-04
-TEST_URL: http://127.0.0.1:3099/?msg=%3Cdetails%20open%20ontoggle%3Dalert('XSS-DOM-04')%3E
-SINK_FILE: /dom-banner.js
-INNER_HTML_SINK_PRESENT: true
-PAYLOAD: <details open ontoggle=alert('XSS-DOM-04')>
