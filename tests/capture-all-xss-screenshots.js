@@ -1,10 +1,25 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { chromium } = require('../app/node_modules/playwright-core');
 
 const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:3099';
 const TARGET_BUILD = process.env.TARGET_BUILD || 'fixed';
+const FULL_SCREEN = process.env.FULL_SCREEN === 'true';
 const ROOT = path.resolve(__dirname, '..');
+const DESKTOP_PS1 = path.join(__dirname, 'capture-desktop.ps1');
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function captureDesktop(outPath) {
+  execFileSync(
+    'powershell',
+    ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', DESKTOP_PS1, '-OutPath', outPath],
+    { stdio: 'ignore' }
+  );
+}
 
 async function annotateAndScreenshot(page, outPath, url, dialogMsg) {
   await page.evaluate(
@@ -29,7 +44,7 @@ async function main() {
     fs.mkdirSync(path.join(ROOT, 'evidence', TARGET_BUILD, dir), { recursive: true });
   }
 
-  const headless = process.env.HEADLESS !== 'false';
+  const headless = FULL_SCREEN ? false : process.env.HEADLESS !== 'false';
   const slowMo = Number(process.env.SLOW_MO || (headless ? 0 : 600));
   const browser = await chromium.launch({
     channel: 'msedge',
@@ -43,8 +58,18 @@ async function main() {
   const page = await context.newPage();
 
   let lastDialog = null;
+  let activeTestId = null;
+  let activeCapturePath = null;
+  let capturedDuringDialog = false;
+
   page.on('dialog', async (dialog) => {
-    lastDialog = dialog.message();
+    const msg = dialog.message();
+    lastDialog = msg;
+    if (FULL_SCREEN && activeCapturePath && !capturedDuringDialog && (!activeTestId || msg.includes(activeTestId))) {
+      await sleep(350);
+      captureDesktop(activeCapturePath);
+      capturedDuringDialog = true;
+    }
     await dialog.dismiss();
   });
 
@@ -53,36 +78,74 @@ async function main() {
   // 1. Reflected XSS
   for (const tc of reflected) {
     lastDialog = null;
+    capturedDuringDialog = false;
+    activeTestId = tc.id;
+    const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'reflected-xss', `${tc.id}.png`);
+    activeCapturePath = outPath;
     const url = `${BASE_URL}/search?q=${encodeURIComponent(tc.payload)}`;
     await page.goto(url, { waitUntil: 'networkidle' });
-    const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'reflected-xss', `${tc.id}.png`);
-    await annotateAndScreenshot(page, outPath, url, lastDialog);
+    if (FULL_SCREEN) {
+      if (!capturedDuringDialog) {
+        await sleep(350);
+        captureDesktop(outPath);
+      }
+    } else {
+      await annotateAndScreenshot(page, outPath, url, lastDialog);
+    }
+    activeCapturePath = null;
     results.push({ id: tc.id, build: TARGET_BUILD, dialogTriggered: Boolean(lastDialog), dialogMsg: lastDialog });
   }
 
   // 2. Stored XSS
   for (const tc of stored) {
-    lastDialog = null;
+    activeCapturePath = null;
+    activeTestId = null;
     await page.goto(`${BASE_URL}/comments`, { waitUntil: 'networkidle' });
+
+    lastDialog = null;
+    capturedDuringDialog = false;
+    activeTestId = tc.id;
+    const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'stored-xss', `${tc.id}.png`);
+    activeCapturePath = outPath;
+
     await page.fill('#text', tc.payload);
     await Promise.all([
       page.waitForNavigation({ waitUntil: 'networkidle' }),
       page.click('form[action="/comments"] button[type="submit"]')
     ]);
-    const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'stored-xss', `${tc.id}.png`);
-    await annotateAndScreenshot(page, outPath, page.url(), lastDialog);
+
+    if (FULL_SCREEN) {
+      if (!capturedDuringDialog) {
+        await sleep(350);
+        captureDesktop(outPath);
+      }
+    } else {
+      await annotateAndScreenshot(page, outPath, page.url(), lastDialog);
+    }
+    activeCapturePath = null;
     results.push({ id: tc.id, build: TARGET_BUILD, dialogTriggered: Boolean(lastDialog), dialogMsg: lastDialog });
   }
 
   // 3. DOM-based XSS
   for (const tc of dom) {
     lastDialog = null;
+    capturedDuringDialog = false;
+    activeTestId = tc.id;
+    const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'dom-xss', `${tc.id}.png`);
+    activeCapturePath = outPath;
     const url = tc.target.includes('#')
       ? `${BASE_URL}/#${encodeURIComponent(tc.payload)}`
       : `${BASE_URL}/?msg=${encodeURIComponent(tc.payload)}`;
     await page.goto(url, { waitUntil: 'networkidle' });
-    const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'dom-xss', `${tc.id}.png`);
-    await annotateAndScreenshot(page, outPath, url, lastDialog);
+    if (FULL_SCREEN) {
+      if (!capturedDuringDialog) {
+        await sleep(350);
+        captureDesktop(outPath);
+      }
+    } else {
+      await annotateAndScreenshot(page, outPath, url, lastDialog);
+    }
+    activeCapturePath = null;
     results.push({ id: tc.id, build: TARGET_BUILD, dialogTriggered: Boolean(lastDialog), dialogMsg: lastDialog });
   }
 
