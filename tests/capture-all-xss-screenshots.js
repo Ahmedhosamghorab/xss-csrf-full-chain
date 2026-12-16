@@ -70,7 +70,11 @@ async function main() {
       captureDesktop(activeCapturePath);
       capturedDuringDialog = true;
     }
-    await dialog.dismiss();
+    try {
+      await dialog.dismiss();
+    } catch (_err) {
+      // Ignore if dialog/iframe already closed
+    }
   });
 
   const results = [];
