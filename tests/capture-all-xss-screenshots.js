@@ -75,15 +75,26 @@ async function main() {
 
   const results = [];
 
+  // Warm up browser cache so /styles.css is cached before running payloads
+  await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
+
   // 1. Reflected XSS
   for (const tc of reflected) {
+    activeCapturePath = null;
+    activeTestId = null;
+    await page.goto(`${BASE_URL}/search`, { waitUntil: 'networkidle' });
+
     lastDialog = null;
     capturedDuringDialog = false;
     activeTestId = tc.id;
     const outPath = path.join(ROOT, 'evidence', TARGET_BUILD, 'reflected-xss', `${tc.id}.png`);
     activeCapturePath = outPath;
-    const url = `${BASE_URL}/search?q=${encodeURIComponent(tc.payload)}`;
-    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.fill('#q', tc.payload);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'networkidle' }),
+      page.click('form[action="/search"] button[type="submit"]')
+    ]);
+    const url = page.url();
     if (FULL_SCREEN) {
       if (!capturedDuringDialog) {
         await sleep(350);
