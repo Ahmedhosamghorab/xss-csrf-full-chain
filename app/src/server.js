@@ -17,7 +17,8 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Intentionally vulnerable session cookie configuration for Phase 3 baseline lab testing.
+// Intentionally vulnerable session cookie configuration for Phase 3 baseline lab testing
+// (omits HttpOnly and SameSite attributes so login works over HTTP and CSRF PoC succeeds).
 app.use(
   session({
     secret: process.env.SESSION_SECRET || 'exploitx-local-lab-secret',
@@ -25,7 +26,7 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: false,
-      sameSite: 'none',
+      sameSite: false,
       secure: false
     }
   })
