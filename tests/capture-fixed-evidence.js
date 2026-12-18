@@ -76,11 +76,11 @@ async function main() {
       page.click('form[action="/search"] button[type="submit"]')
     ]);
     await sleep(400);
-    const shot = captureDesktop(`evidence/fixed/xss-retests/${tc.id}.png`);
+    const shot = captureDesktop(`evidence/fixed/xss-retests/reflected-xss/${tc.id}.png`);
     summary.push({ id: tc.id, blocked: !dialogFired, screenshot: shot });
   }
 
-  // 2. Stored XSS (XSS-STR-01..05) -> evidence/fixed/xss-retests/
+  // 2. Stored XSS (XSS-STR-01..05) -> evidence/fixed/xss-retests/stored-xss/
   for (const tc of stored) {
     dialogFired = false;
     await page.goto(`${BASE_URL}/comments`, { waitUntil: 'networkidle' });
@@ -90,11 +90,11 @@ async function main() {
       page.click('form[action="/comments"] button[type="submit"]')
     ]);
     await sleep(400);
-    const shot = captureDesktop(`evidence/fixed/xss-retests/${tc.id}.png`);
+    const shot = captureDesktop(`evidence/fixed/xss-retests/stored-xss/${tc.id}.png`);
     summary.push({ id: tc.id, blocked: !dialogFired, screenshot: shot });
   }
 
-  // 3. DOM-based XSS (XSS-DOM-01..05) -> evidence/fixed/xss-retests/
+  // 3. DOM-based XSS (XSS-DOM-01..05) -> evidence/fixed/xss-retests/dom-xss/
   for (const tc of dom) {
     dialogFired = false;
     const url = tc.target.includes('#')
@@ -102,7 +102,7 @@ async function main() {
       : `${BASE_URL}/?msg=${encodeURIComponent(tc.payload)}`;
     await page.goto(url, { waitUntil: 'networkidle' });
     await sleep(400);
-    const shot = captureDesktop(`evidence/fixed/xss-retests/${tc.id}.png`);
+    const shot = captureDesktop(`evidence/fixed/xss-retests/dom-xss/${tc.id}.png`);
     summary.push({ id: tc.id, blocked: !dialogFired, screenshot: shot });
   }
 
