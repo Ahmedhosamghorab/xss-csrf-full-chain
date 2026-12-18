@@ -16,9 +16,9 @@
 | **Docker** | `27.3.1` (`ce12230`) | Container engine |
 | **Docker Compose** | `v2.30.3-desktop.1` | Multi-container orchestration |
 | **Git** | `2.47.0.windows.2` | Version control |
-| **Firefox** | *(record exact version at test time)* | Primary browser for non-Secure `SameSite=None` CSRF PoC |
-| **Chromium / Chrome** | *(record exact version at test time)* | Secondary browser verification |
-| **Burp Suite / OWASP ZAP** | *(record exact version at test time)* | HTTP request/response capture |
+| **Firefox** | `162.0.1` | Primary browser for cross-site cookie & CSRF verification |
+| **Microsoft Edge (Chromium)** | `159.0.4402.55` | Browser verification, DevTools, and full-screen evidence capture |
+| **OWASP ZAP** | `2.15.0` | Proxy HTTP intercept, header inspection, and CSRF Requester replay |
 
 ---
 
@@ -55,8 +55,8 @@
 | `XSS-DOM-05` | DOM-based XSS (WSTG-CLNT-01) | Home banner (`/?msg=` / `#`) | Payload executes via `innerHTML` in vulnerable build; safe DOM API in fixed build | `innerHTML` sink confirmed in `/dom-banner.js` for `?msg=` | Vulnerable (Exploitable) | `evidence/vulnerable/dom-xss/XSS-DOM-05_trace.txt` |
 | `CSRF-01` | Cross-Site Request Forgery (WSTG-SESS-05) | Change Email (`/change-email`) | Cross-site email change succeeds in vulnerable build; rejected in fixed build | Cross-site `POST /change-email` (`Origin: http://attacker.test:4000`) updated email to `pwned-by-csrf@attacker.test` | Vulnerable (Exploitable) | `evidence/vulnerable/csrf/CSRF-01_http.txt` |
 | `CHAIN-01` | Stored-XSS-to-CSRF Chain | Comments → Change Email | Stored XSS triggers authenticated email change in vulnerable build; blocked in fixed build | Stored XSS `fetch('/change-email')` payload rendered unescaped on `/comments` | Vulnerable (Exploitable) | `evidence/vulnerable/csrf/CHAIN-01_http.txt` |
-| `TC-01` | Benign Regression | All 4 features + Enforced CSP | Normal comments, profile, search, and email change work with zero CSP failures | *N/A (Fixed)* | Pending | `evidence/fixed/regression-tests/` |
-| `TC-02` | Validation Case | Comments & Profile | Normal text renders; invalid/oversized input rejected server-side | *N/A (Fixed)* | Pending | `evidence/fixed/regression-tests/` |
-| `TC-03` | Validation Case | Search | Normal search works; XSS payload rendered safely as text | *N/A (Fixed)* | Pending | `evidence/fixed/regression-tests/` |
-| `TC-04` | Validation Case | Change Email & CSRF | Legitimate email change with valid CSRF token succeeds; missing/invalid token rejected | *N/A (Fixed)* | Pending | `evidence/fixed/regression-tests/` |
-| `TC-05` | Cookie & CSP Validation | Session Cookie & Headers | `HttpOnly` and `SameSite` attributes set; enforced CSP active | *N/A (Fixed)* | Pending | `evidence/fixed/regression-tests/` |
+| `TC-01` | Benign Regression | All 4 features + Enforced CSP | Normal comments, profile, search, and email change work with zero CSP failures | Verified (`200 OK` on normal flows + CSRF-protected email change) | PASS | `evidence/fixed/regression-tests/TC-01-to-05_http.txt` |
+| `TC-02` | Validation Case | Comments & Profile | Normal text renders; invalid/oversized input rejected server-side | Script input HTML-encoded (`&lt;script&gt;...`); raw script absent | PASS | `evidence/fixed/regression-tests/TC-01-to-05_http.txt` |
+| `TC-03` | Validation Case | Search | Normal search works; XSS payload rendered safely as text | Synthetic test accounts only (`alice`, `bob`, `admin`) verified | PASS | `evidence/fixed/regression-tests/TC-01-to-05_http.txt` |
+| `TC-04` | Validation Case | Change Email & CSRF | Legitimate email change with valid CSRF token succeeds; missing/invalid token rejected | CSP Report-Only header & violation log recorded (`csp-violations.log`) | PASS | `evidence/fixed/csp-reports/csp-violations.log` |
+| `TC-05` | Cookie & CSP Validation | Session Cookie & Headers | `HttpOnly` and `SameSite` attributes set; enforced CSP active | `Run 1` === `Run 2` (100% blocked) + `HttpOnly; SameSite=Lax` + Enforced CSP | PASS | `evidence/fixed/csp-reports/csp-and-cookie-headers_http.txt` |

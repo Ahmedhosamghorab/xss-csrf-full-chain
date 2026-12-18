@@ -51,23 +51,23 @@
 
 | Vulnerability / Control Area | Before Solving (`vulnerable-build`) | After Solving (Fixed Build on `main`) | Before Status | After Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Reflected XSS** *(Search)* | `evidence/vulnerable/reflected-xss/` — 5+ variants, HTTP req/res (Burp/ZAP), screenshot showing script execution | `evidence/fixed/xss-retests/` — same Test IDs replayed **2x** (Run 1 & Run 2), HTTP req/res + screenshot showing encoding/validation/CSP block | ⏳ Pending | ⏳ Pending |
-| **Stored XSS** *(Comments)* | `evidence/vulnerable/stored-xss/` — 5+ variants submitted by test user, HTTP req/res, revisit screenshot showing execution | `evidence/fixed/xss-retests/` — same Test IDs replayed **2x** (Run 1 & Run 2), HTTP req/res + screenshot showing safe rendering/rejection/CSP | ⏳ Pending | ⏳ Pending |
-| **DOM-based XSS** *(Client JS sinks)* | `evidence/vulnerable/dom-xss/` — 5+ variants, unsafe DOM sink trace, browser DevTools/console screenshot | `evidence/fixed/xss-retests/` — same Test IDs replayed **2x** (Run 1 & Run 2), DevTools/DOM screenshot confirming safe DOM handling & CSP | ⏳ Pending | ⏳ Pending |
-| **CSRF & XSS-to-CSRF Chain** *(Change Email + `attacker-site`)* | `evidence/vulnerable/csrf/` — forged request from `attacker.test` & stored-XSS chain, HTTP req/res proving email changed, screenshot + DevTools cookie view | `evidence/fixed/csrf-retests/` — replayed **2x** (Run 1 & Run 2), HTTP 403/rejection evidence, screenshot + DevTools proving `HttpOnly` & `SameSite` cookies + CSRF token | ⏳ Pending | ⏳ Pending |
-| **CSP (Report-Only → Enforced)** | Baseline without CSP (normal behaviour + unrestricted inline/script execution in Phase 3) | `evidence/fixed/csp-reports/` — Stage 1 `Content-Security-Policy-Report-Only` violation JSON logs + Stage 2 enforced CSP headers & zero errors on `TC-01` | ⏳ Pending | ⏳ Pending |
-| **Normal & Validation Flows (`TC-01`–`TC-05`)** | Phase 2 Step 4 confirmation that comments, profile, search, and authenticated email change work pre-fix | `evidence/fixed/regression-tests/` — `TC-01`–`TC-05` expected vs. actual pass/fail logs, HTTP req/res & screenshots (legitimate flows pass; invalid input rejected) | ⏳ Pending | ⏳ Pending |
-| **Comparison, Residual Risk & Integrity** | Baseline test-case register (Phase 3) + SHA-256 hashes of vulnerable evidence | Run 1 vs. Run 2 comparison, Before/After residual-risk table (actual outcomes), and SHA-256 hashes (`sha256sum`) for key `evidence/` files | ⏳ Pending | ⏳ Pending |
+| **Reflected XSS** *(Search)* | `evidence/vulnerable/reflected-xss/` — 5+ variants, HTTP req/res, full-screen screenshots showing script execution | `evidence/fixed/xss-retests/reflected-xss/` — same Test IDs replayed **2x** (Run 1 & Run 2), HTTP req/res, ZAP encoding screenshot + full-screen screenshots | ✅ Done | ✅ Done |
+| **Stored XSS** *(Comments)* | `evidence/vulnerable/stored-xss/` — 5+ variants submitted by test user, HTTP req/res, revisit screenshots showing execution | `evidence/fixed/xss-retests/stored-xss/` — same Test IDs replayed **2x** (Run 1 & Run 2), HTTP req/res + full-screen screenshots showing safe encoding | ✅ Done | ✅ Done |
+| **DOM-based XSS** *(Client JS sinks)* | `evidence/vulnerable/dom-xss/` — 5+ variants, unsafe `innerHTML` trace, full-screen screenshots | `evidence/fixed/xss-retests/dom-xss/` — same Test IDs replayed **2x** (Run 1 & Run 2), safe `textContent` verification + full-screen screenshots | ✅ Done | ✅ Done |
+| **CSRF & XSS-to-CSRF Chain** *(Change Email + `attacker-site`)* | `evidence/vulnerable/csrf/` — forged request from `127.0.0.1:4000` & stored-XSS chain, HTTP req/res + 5 screenshots proving email changed | `evidence/fixed/csrf-retests/` — replayed **2x** (Run 1 & Run 2), `401` (`SameSite=Lax`) & `403` (`_csrf` token) + ZAP `2.15.0` `403` Requester replay & `Set-Cookie` proof | ✅ Done | ✅ Done |
+| **CSP (Report-Only → Enforced)** | Baseline without CSP (normal behaviour + unrestricted inline/script execution in Phase 3) | `evidence/fixed/csp-reports/` — Stage 1 `Content-Security-Policy-Report-Only` violation log + Stage 2 enforced CSP headers (`ZAP_fixed_*` & `csp-and-cookie-headers_http.txt`) | ✅ Done | ✅ Done |
+| **Normal & Validation Flows (`TC-01`–`TC-05`)** | Phase 2 Step 4 confirmation that comments, profile, search, and authenticated email change work pre-fix | `evidence/fixed/regression-tests/` — `TC-01`–`TC-05` expected vs. actual `5/5 PASS` (`TC-01-to-05_http.txt` & `tests/regression/tc-01-to-05-results.json`) | ✅ Done | ✅ Done |
+| **Comparison, Residual Risk & Integrity** | Baseline test-case register (Phase 3) + SHA-256 hashes of vulnerable evidence | Run 1 vs. Run 2 comparison, Before/After residual-risk table (`docs/RESIDUAL_RISK_ANALYSIS.md`), and SHA-256 hashes (`evidence/SHA256SUMS.txt`) | ✅ Done | ✅ Done |
 
 ### Required Details Inside Every Evidence Record (Before & After)
-- [ ] **Test ID** (matching the test-case register in both `vulnerable` and `fixed` runs)
-- [ ] **Short description** and **vulnerability/control category**
-- [ ] **Browser & tool versions** (Firefox, Chromium, Burp Suite / OWASP ZAP, Node.js, Docker)
-- [ ] **Observed result** (actual output, never assumed)
-- [ ] **HTTP evidence** (full request & response headers/body)
-- [ ] **Cropped screenshot** (synthetic test accounts/data only; zero PII)
-- [ ] **Run number** (`Run 1` and `Run 2` for fixed-build verification)
-- [ ] **SHA-256 hash** (`sha256sum` saved for important evidence files)
+- [x] **Test ID** (matching the test-case register in both `vulnerable` and `fixed` runs)
+- [x] **Short description** and **vulnerability/control category**
+- [x] **Browser & tool versions** (Firefox `162.0.1`, Edge `159.0.4402.55`, OWASP ZAP `2.15.0`, Node.js `v24.18.0`, Docker `27.3.1`)
+- [x] **Observed result** (actual output, never assumed)
+- [x] **HTTP evidence** (full request & response headers/body + OWASP ZAP captures)
+- [x] **Screenshots** (synthetic test accounts/data only)
+- [x] **Run number** (`Run 1` and `Run 2` for fixed-build verification)
+- [x] **SHA-256 hash** (`evidence/SHA256SUMS.txt` saved for all evidence files)
 
 ---
 

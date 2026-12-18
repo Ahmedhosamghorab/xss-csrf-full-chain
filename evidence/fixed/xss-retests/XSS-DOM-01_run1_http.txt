@@ -1,0 +1,4 @@
+TEST ID: XSS-DOM-01
+RUN: 1
+SINK_FILE: /dom-banner.js
+SAFE_TEXTCONTENT_ONLY: true

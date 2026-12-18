@@ -1,0 +1,9 @@
+﻿=== STAGE 1: CSP REPORT-ONLY HEADER ===
+Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /csp-report
+
+=== STAGE 2: CSP ENFORCED & SECURITY HEADERS ===
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; report-uri /csp-report
+X-Content-Type-Options: nosniff
+
+=== SECURE SESSION COOKIE (POST /login) ===
+Set-Cookie: connect.sid=s%3AK4RlofemARTXvwbMHfShA89dHjVhL3rg.G0lxdmDgKWD3URNuQXptVAi9XBGCR9IsYk1DGcvElGY; Path=/; HttpOnly; SameSite=Lax

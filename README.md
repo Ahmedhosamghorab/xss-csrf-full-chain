@@ -2,6 +2,7 @@
 
 **Team:** ExploitX (A1-T57)  
 **Stack:** Node.js `v24.18.0`, Express `^5.3.0`, EJS, Docker `27.3.1` / Docker Compose `v2.30.3-desktop.1`  
+**Browsers & Proxy Tested:** Microsoft Edge `159.0.4402.55` (Chromium), Mozilla Firefox `162.0.1`, OWASP ZAP `2.15.0`  
 **Scope:** Local isolated lab only (`127.0.0.1`) using synthetic test accounts (`alice`, `bob`, `admin`).
 
 ## Quick Start

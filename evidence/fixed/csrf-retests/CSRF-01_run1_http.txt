@@ -1,0 +1,5 @@
+TEST ID: CSRF-01
+RUN: 1
+STATUS: 403
+SET-COOKIE: connect.sid=s%3AKZfVOzvccq-zJJQLh7Zi5iDPw1orlCZh.Ib32xemCXb%2Fa4%2BjukpmmewYiszPWuObKx%2FJG%2Bf4RaCQ; Path=/; HttpOnly; SameSite=Lax
+BLOCKED_403: true
