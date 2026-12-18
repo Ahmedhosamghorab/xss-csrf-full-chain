@@ -5,6 +5,7 @@
   "description": "CET231 P15 XSS & CSRF Full Chain local lab (Team ExploitX)",
   "scripts": {
     "dev": "npm --prefix app run dev",
+    "evidence:fixed": "node tests/capture-fixed-evidence.js",
     "infra:up": "docker compose up -d --build",
     "infra:down": "docker compose down",
     "infra:down:v": "docker compose down -v",
