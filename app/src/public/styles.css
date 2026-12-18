@@ -115,3 +115,33 @@ code {
   font-size: 0.85rem;
   color: #64748b;
 }
+
+.hidden {
+  display: none;
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.mt-1 {
+  margin-top: 1rem;
+}
+
+.build-badge {
+  color: #ffffff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.build-badge--fixed {
+  background: #16a34a;
+}
+
+.build-badge--vulnerable {
+  background: #dc2626;
+}

@@ -13,11 +13,11 @@
     <a href="/search">Search</a>
     <a href="/profile">Profile</a>
     <a href="/change-email">Change Email</a>
-    <span style="background:<%= buildMode === 'fixed' ? '#16a34a' : '#dc2626' %>;color:#fff;padding:0.15rem 0.5rem;border-radius:4px;font-size:0.78rem;font-weight:700;text-transform:uppercase;"><%= buildMode %> BUILD</span>
+    <span class="build-badge <%= buildMode === 'fixed' ? 'build-badge--fixed' : 'build-badge--vulnerable' %>"><%= buildMode %> BUILD</span>
     <span class="spacer"></span>
     <% if (currentUser) { %>
       <span>Signed in as <strong><%= currentUser.username %></strong></span>
-      <form action="/logout" method="POST" style="display:inline;margin:0;">
+      <form action="/logout" method="POST" class="inline-form">
         <button type="submit" class="link-btn">Logout</button>
       </form>
     <% } else { %>
