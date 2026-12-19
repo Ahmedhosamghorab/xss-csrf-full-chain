@@ -23,10 +23,17 @@ function cspMiddleware(req, res, next) {
   next();
 }
 
+function getCspLogPath() {
+  if (process.env.CSP_LOG_FILE) {
+    return path.resolve(process.env.CSP_LOG_FILE);
+  }
+  return path.resolve(__dirname, '../../../evidence/fixed/csp-reports/csp-violations.log');
+}
+
 function handleCspReport(req, res) {
   const report = req.body && (req.body['csp-report'] || req.body);
-  const logDir = path.resolve(__dirname, '../../../evidence/fixed/csp-reports');
-  const logFile = path.join(logDir, 'csp-violations.log');
+  const logFile = getCspLogPath();
+  const logDir = path.dirname(logFile);
   const entry = JSON.stringify({
     timestamp: new Date().toISOString(),
     mode: process.env.CSP_MODE || 'enforced',
@@ -41,8 +48,34 @@ function handleCspReport(req, res) {
   res.status(204).end();
 }
 
+function readCspViolations() {
+  const logFile = getCspLogPath();
+  if (!fs.existsSync(logFile)) {
+    return [];
+  }
+  try {
+    const raw = fs.readFileSync(logFile, 'utf8');
+    return raw
+      .split(/\r?\n/)
+      .filter((line) => line.trim().length > 0)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch (_err) {
+          return null;
+        }
+      })
+      .filter(Boolean)
+      .reverse();
+  } catch (_err) {
+    return [];
+  }
+}
+
 module.exports = {
   CSP_DIRECTIVES,
   cspMiddleware,
-  handleCspReport
+  handleCspReport,
+  getCspLogPath,
+  readCspViolations
 };

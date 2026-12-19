@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>CSP Report-Only &amp; Violation Dashboard</h1>
+  <p class="meta">
+    Live monitoring view of browser-submitted CSP violation reports received at <code>POST /csp-report</code>.
+  </p>
+
+  <div class="csp-policy-box">
+    <strong>Active Mode:</strong>
+    <span class="build-badge <%= cspMode === 'report-only' ? 'build-badge--warn' : 'build-badge--fixed' %>"><%= cspMode %></span>
+    <div class="mt-1"><code><%= policy %></code></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= totalCount %></div>
+      <div class="stat-label">Total Reports</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= reportOnlyCount %></div>
+      <div class="stat-label">Report-Only Mode</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= enforcedCount %></div>
+      <div class="stat-label">Enforced Mode</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= directiveSummary.length %></div>
+      <div class="stat-label">Distinct Directives</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Violations by Directive</h2>
+  <% if (directiveSummary.length === 0) { %>
+    <p class="meta">No CSP violations recorded yet.</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Violated Directive</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% directiveSummary.forEach((row) => { %>
+          <tr>
+            <td><code><%= row.directive %></code></td>
+            <td><strong><%= row.count %></strong></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="card">
+  <h2>Recorded Violation Events</h2>
+  <p class="meta">
+    Raw JSON feed: <a href="/csp-dashboard/api">/csp-dashboard/api</a> |
+    Bypass Test Lab: <a href="/csp-bypass-lab">/csp-bypass-lab</a>
+  </p>
+  <% if (violations.length === 0) { %>
+    <p class="meta">No events logged.</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Timestamp (UTC)</th>
+          <th>Mode</th>
+          <th>Directive</th>
+          <th>Blocked URI</th>
+          <th>Document URI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% violations.forEach((entry) => { const r = entry.report || {}; %>
+          <tr>
+            <td class="mono-sm"><%= entry.timestamp %></td>
+            <td><code><%= entry.mode || 'unknown' %></code></td>
+            <td><code><%= r['effective-directive'] || r['violated-directive'] || 'n/a' %></code></td>
+            <td class="mono-sm"><%= r['blocked-uri'] || 'n/a' %></td>
+            <td class="mono-sm"><%= r['document-uri'] || 'n/a' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

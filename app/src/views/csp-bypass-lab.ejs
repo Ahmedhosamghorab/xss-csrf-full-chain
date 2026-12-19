@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> - ExploitX Lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <%- inject %>
+</head>
+<body>
+  <nav>
+    <a href="http://localhost:3000/">Home</a>
+    <a href="http://localhost:3000/csp-dashboard">CSP Dashboard</a>
+    <a href="http://localhost:3000/csp-bypass-lab?variant=weak&inject=%3Cbase%20href%3D%22http%3A%2F%2F127.0.0.1%3A4000%2F%22%3E">Weak CSP (Bypass)</a>
+    <a href="http://localhost:3000/csp-bypass-lab?variant=hardened&inject=%3Cbase%20href%3D%22http%3A%2F%2F127.0.0.1%3A4000%2F%22%3E">Hardened CSP (Blocked)</a>
+    <span class="spacer"></span>
+    <span class="build-badge <%= variant === 'weak' ? 'build-badge--vulnerable' : 'build-badge--fixed' %>">CSP: <%= variant %></span>
+  </nav>
+
+  <div class="card">
+    <h1>CSP Bypass Lab: <code>base-uri</code> Injection</h1>
+    <p class="meta">
+      Stretch-bonus demonstration comparing a misconfigured nonce-based CSP (missing <code>base-uri</code>)
+      against our hardened CSP (<code>base-uri 'self'; script-src 'self'</code>).
+    </p>
+
+    <div class="csp-policy-box">
+      <strong>Active <code>Content-Security-Policy</code> Header:</strong>
+      <div class="mt-1"><code><%= activePolicy %></code></div>
+    </div>
+
+    <p><strong>Injected HTML Tag:</strong> <code><%= inject || '(none)' %></code></p>
+
+    <% if (variant === 'hardened' && inject) { %>
+      <div id="bypass-status" class="notice">
+        <strong>BLOCKED BY HARDENED CSP:</strong> Browser enforced <code>base-uri 'self'</code>, rejected
+        <code>&lt;base href="http://127.0.0.1:4000/"&gt;</code>, loaded legitimate <code>localhost:3000/dom-banner.js</code>,
+        and sent a violation report to <code>/csp-report</code>.
+      </div>
+    <% } else { %>
+      <div id="bypass-status" class="notice">
+        Waiting for relative script <code>dom-banner.js</code>...
+      </div>
+    <% } %>
+
+    <div id="dom-welcome" class="notice hidden"></div>
+  </div>
+
+  <!-- Legitimate relative script tag with nonce -->
+  <script nonce="<%= nonce %>" src="dom-banner.js"></script>
+</body>
+</html>

@@ -20,3 +20,7 @@ Thumbs.db
 *.pem
 *.key
 *.crt
+
+# Local agent skills
+.agents/
+skills-lock.json
